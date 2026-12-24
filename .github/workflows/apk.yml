@@ -13,11 +13,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: |
-          mkdir www && cp index.html www/
+          mkdir www assets && cp index.html www/ && cp icon.png assets/logo.png
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init FamLeague ir.famleague.app --web-dir www
           npx cap add android
+          npm install @capacitor/assets@3
+          npx capacitor-assets generate --android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
